@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ủng hộ Bùi Đại Phong</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="avatar-glow"></div>
+            <img src="https://ui-avatars.com/api/?name=BDP&background=0D8ABC&color=fff&size=128" alt="Avatar" class="avatar">
+            <div class="header-info">
+                <h1>Ủng hộ Phong</h1>
+                <p>@buidaphong - VN</p>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="card" id="form-section">
+            <h2 class="section-title">Donate</h2>
+            
+            <div class="form-group">
+                <label>Tên hiển thị</label>
+                <input type="text" id="donorName" placeholder="Ẩn danh" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Số tiền</label>
+                <input type="number" id="amount" placeholder="Tối thiểu 1.000đ" min="1000">
+                <div class="amount-presets">
+                    <button class="preset-btn" data-val="10000">10,000đ</button>
+                    <button class="preset-btn" data-val="50000">50,000đ</button>
+                    <button class="preset-btn" data-val="100000">100,000đ</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nhập lời nhắn</label>
+                <textarea id="message" placeholder="Nhập tin nhắn hiển thị trên Live..." rows="3" maxlength="250"></textarea>
+                <div class="char-count">0 / 250</div>
+            </div>
+
+            <div class="notice">
+                <p><strong>CHÚ Ý</strong></p>
+                <p>Khi chuyển khoản, phần nội dung bắt buộc phải đúng mã hệ thống cấp để donate tự xác nhận. Sau khi chuyển khoản, hệ thống có thể mất 1-3 phút để xác nhận giao dịch.</p>
+            </div>
+
+            <button class="submit-btn" id="generateQRBtn">Tạo mã QR Donate</button>
+        </div>
+
+        <!-- QR Code Section (Hidden by default) -->
+        <div class="card hidden" id="qr-section">
+            <h2 class="section-title text-center">Quét để ủng hộ</h2>
+            <p class="text-center text-dim">Mở app ngân hàng và quét mã bên dưới</p>
+            
+            <div class="qr-box">
+                <img id="qr-image" src="" alt="QR Code">
+            </div>
+
+            <div class="qr-info">
+                <h3 id="display-amount" class="highlight-text">0 đ</h3>
+                <p class="code-text">Mã chuyển khoản: <strong id="display-code" class="text-white">...</strong></p>
+                <p class="text-sm mt-2">Lưu ý: Khi chuyển khoản, phần nội dung bắt buộc là <strong id="display-code-2">...</strong> để hệ thống tự động xác nhận.</p>
+                <div class="timer">
+                    <span class="dot"></span> Hết hạn sau <span id="countdown">15:00</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="secondary-btn" id="backBtn">Về trang chính</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
